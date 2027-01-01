@@ -39,3 +39,18 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = ["modules*", "scripts*"]
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.13.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.5.20",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "pyjwt==2.12.1",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.13.0/189d7e2c-b0a6-4369-bd82-e65d27263b4d/ac34d26f-edf6-41e8-80ec-8e416c9bec8e/anyio-4.13.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.5.20/ed4e0e0c-de66-44b7-acdc-830b945a8053/8e2d6836-f1d1-4f65-ab74-91896742d8a8/certifi-2026.5.20-py3-none-any.whl" }
+pyjwt = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.12.1/c3dea8c1-525a-4da2-9452-04b5ca8a55a3/937e3cf2-d18b-4ca1-96e1-21bb2629bc8b/pyjwt-2.12.1-py3-none-any.whl" }
